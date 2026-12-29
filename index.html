@@ -9,8 +9,24 @@
 <a href="videos.html">Videos</a></nav></header>
 <main><section class="intro"><div><small>HISTORIA ECONÓMICA</small><h1>Historia Argentina</h1>
 <p>¿Qué cuentan los diarios sobre la economía de su época? Exploro noticias, cartas y avisos para reconstruir historias y convertir las páginas escaneadas en datos.</p>
-<a href="videos.html">Ver las historias →</a></div>
-</section>
-<section id="proyecto"><h2>El proyecto</h2><p style="max-width:70ch">Para mi trabajo final de la Especialización en Inteligencia Artificial de la Universidad de Buenos Aires desarrollé un sistema que lee diarios escaneados, identifica las notas y extrae datos económicos. Cada dato conserva el vínculo con la página original para poder verificarlo.</p><a href="https://cristhian-pettico.github.io/es/research/historical-press/">Conocer la metodología ↗</a></section></main>
+</div></section>
+<section id="proyecto"><div style="max-width:70ch">
+<h2>El proyecto</h2>
+<p>Un aviso puede anunciar la salida de un vapor para el viernes. Días después, una noticia puede confirmar que el barco zarpó el sábado. ¿Cómo distinguir lo que se esperaba de lo que finalmente ocurrió?</p>
+<p>Para mi trabajo final de la Especialización en Inteligencia Artificial de la Universidad de Buenos Aires desarrollé un sistema que convierte noticias y avisos de diarios históricos en datos económicos. Investigo si esa información ayuda a anticipar la evolución del comercio exterior argentino más allá de lo que indican las cifras de períodos anteriores.</p>
+</div></section>
+<section id="metodologia"><div style="max-width:70ch">
+<h2>Metodología</h2>
+<h3>1. Preparar las páginas</h3>
+<p>El sistema descarga las ediciones digitalizadas de los diarios y convierte cada página en una imagen. Esa imagen se conserva para poder consultar la fuente original.</p>
+<h3>2. Reconstruir las notas</h3>
+<p>El sistema analiza la distribución de las columnas para separar las notas y las tablas. Mediante el reconocimiento óptico de caracteres (OCR), convierte el texto impreso en texto que se puede buscar y procesar.</p>
+<h3>3. Identificar los hechos económicos</h3>
+<p>Un modelo de lenguaje lee cada nota económica y registra qué pasó, quién intervino, dónde y cuándo. Si la nota menciona productos y cantidades, también los recoge. El modelo distingue entre hechos ocurridos, anuncios y expectativas. En el ejemplo del vapor, el viernes sería la fecha anunciada y el sábado, la fecha de salida que informó el diario.</p>
+<h3>4. Verificar la información</h3>
+<p>Cada registro incluye una cita textual. Un control automático comprueba que el fragmento figure en la nota. Reservo los casos dudosos para revisarlos y evalúo la precisión del sistema comparando sus resultados con notas que anoté a mano.</p>
+<h3>5. Construir series y gráficos</h3>
+<p>Agrupo los registros para estudiar los movimientos de trenes, vapores y diligencias, así como la evolución de los precios. Cada dato mantiene un vínculo con el recorte y la transcripción de la nota. Cuando deduzco, calculo o corrijo un valor, indico qué cambié y por qué.</p>
+</div></section></main>
 <footer>Formosa, Argentina<a href="https://cristhian-pettico.github.io/es/">Sitio personal ↗</a></footer>
 </body></html>
