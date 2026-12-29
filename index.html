@@ -2,34 +2,62 @@
 <html lang="es"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Historia Argentina · Cristhian Pettico</title>
 <style>
-*{box-sizing:border-box}body{margin:auto;width:min(90%,1120px);color:#17212b;font:17px/1.55 "Segoe UI",sans-serif}header,nav,footer{display:flex;align-items:center;justify-content:space-between;gap:24px;flex-wrap:wrap}header,footer{padding:22px 0;border-bottom:1px solid #ccd5dc;font-size:15px}a,small{color:#1f5f8b;font-weight:600}a{text-decoration:none}a:hover{text-decoration:underline}strong,h1,h2,h3{font:normal 26px/1.1 Georgia,serif}strong{font-size:22px}section{padding:38px 0;border-bottom:1px solid #ccd5dc}.intro{padding:54px 0}.intro div{max-width:70ch}small{letter-spacing:2px;font-size:12px}h1{font-size:clamp(45px,5.7vw,78px);letter-spacing:-.045em;line-height:.99;margin:18px 0}p,figcaption,footer{color:#526171}figure{margin:0}img,video{display:block;width:100%}figcaption{font-size:13px;margin-top:8px}h2{font-size:38px;margin:0 0 24px}.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:26px}article p{font-size:15px;margin:0}h3{margin:16px 0 10px}video{background:#17212b;aspect-ratio:16/9;object-fit:contain}#graficos .grid{grid-template-columns:1fr}footer{margin-bottom:30px}@media(max-width:740px){.intro,.grid{grid-template-columns:1fr;gap:30px}header{gap:12px}.intro{padding:32px 0}}
+*{box-sizing:border-box}body{margin:auto;width:min(90%,1120px);color:#17212b;font:17px/1.55 "Segoe UI",sans-serif}header,nav,footer{display:flex;align-items:center;justify-content:space-between;gap:24px;flex-wrap:wrap}header,footer{padding:22px 0;border-bottom:1px solid #ccd5dc;font-size:15px}a,small{color:#1f5f8b;font-weight:600}a{text-decoration:none}a:hover{text-decoration:underline}strong,h1,h2,h3{font:normal 26px/1.1 Georgia,serif}strong{font-size:22px}section{padding:38px 0;border-bottom:1px solid #ccd5dc}.intro{padding:54px 0}.intro div{max-width:70ch}small{letter-spacing:2px;font-size:12px}h1{font-size:clamp(45px,5.7vw,78px);letter-spacing:-.045em;line-height:.99;margin:18px 0}p,figcaption,footer{color:#526171}figure{margin:0}img,video{display:block;width:100%}figcaption{font-size:13px;margin-top:8px}h2{font-size:38px;margin:0 0 24px}.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:26px}article p{font-size:15px;margin:0}h3{margin:16px 0 10px}video{background:#17212b;aspect-ratio:16/9;object-fit:contain}nav{gap:12px 20px}section{scroll-margin-top:14px}.grid:empty:after{content:"Próximamente";color:#526171}.grid a{overflow-wrap:anywhere}footer{margin-bottom:30px}@media(max-width:740px){.intro,.grid{grid-template-columns:1fr;gap:30px}header{gap:12px}.intro{padding:32px 0}}
 </style>
-<header><strong>Cristhian Pettico</strong><nav><a href="#videos">Videos</a><a href="#graficos">Gráficos</a><a href="#proyecto">El proyecto</a></nav></header>
+<header><strong>Cristhian Pettico</strong><nav><a href="#proyecto">El proyecto</a><a href="#mecanismos">Mecanismos</a><a href="#infraestructura">Infraestructura</a><a href="#comercio-exterior">Comercio exterior</a><a href="#investigacion">Investigación</a><a href="#videos">Videos</a></nav></header>
 <main><section class="intro"><div><small>HISTORIA ECONÓMICA</small><h1>Historia Argentina</h1>
 <p>¿Qué cuentan los diarios sobre la economía de su época? Exploro noticias, cartas y avisos para reconstruir historias y convertir las páginas escaneadas en datos.</p>
 <a href="#videos">Ver las historias ↓</a></div>
 </section>
-<section id="videos"><h2>Historias en video</h2><div class="grid"></div></section>
-<section id="graficos"><h2>Gráficos</h2><div class="grid"><p>Estoy preparando las primeras visualizaciones con datos extraídos de los diarios.</p></div></section>
-<section id="proyecto"><h2>El proyecto</h2><p style="max-width:70ch">Para mi trabajo final de la Especialización en Inteligencia Artificial de la Universidad de Buenos Aires desarrollé un sistema que lee diarios escaneados, identifica las notas y extrae datos económicos. Cada dato conserva el vínculo con la página original para poder verificarlo.</p><a href="https://cristhian-pettico.github.io/es/research/historical-press/">Conocer la metodología ↗</a></section></main>
+<section id="proyecto"><h2>El proyecto</h2><p style="max-width:70ch">Para mi trabajo final de la Especialización en Inteligencia Artificial de la Universidad de Buenos Aires desarrollé un sistema que lee diarios escaneados, identifica las notas y extrae datos económicos. Cada dato conserva el vínculo con la página original para poder verificarlo.</p><a href="https://cristhian-pettico.github.io/es/research/historical-press/">Conocer la metodología ↗</a></section><section id="mecanismos"><h2>Mecanismos</h2><div class="grid"></div></section>
+<section id="infraestructura"><h2>Infraestructura</h2><div class="grid"></div></section>
+<section id="comercio-exterior"><h2>Comercio exterior</h2><div class="grid"></div></section>
+<section id="investigacion"><h2>Investigación</h2><div class="grid"></div></section>
+<section id="videos"><h2>Videos</h2><div class="grid"></div></section></main>
 <footer>Formosa, Argentina<a href="https://cristhian-pettico.github.io/es/">Sitio personal ↗</a></footer>
 <script src="publicaciones.js"></script>
+<script src="archivos.js"></script>
 <script>
+const carpetas={'mecanismos':'mecanismos','infraestructura':'infraestructura','comercio exterior':'comercio-exterior','investigación':'investigacion','videos':'videos'}
+function mostrar(ruta,titulo,descripcion='',portada,subs){
+ const carpeta=ruta.split('/')[0]
+ if(!Object.hasOwn(carpetas,carpeta))return
+ const url=ruta.split('/').map(encodeURIComponent).join('/')
+ const item=document.createElement('article')
+ const enlace=document.createElement('a')
+ enlace.href=url
+ enlace.textContent=titulo
+ if(/\.(mp4|webm|mov|ogv)$/i.test(ruta)){
+  const video=document.createElement('video')
+  video.src=url;video.controls=true;video.playsInline=true;video.preload=portada?'none':'metadata'
+  if(portada)video.poster='medios/'+portada
+  if(subs)for(const lang of ['es','en']){
+   const t=document.createElement('track')
+   t.kind='subtitles';t.srclang=lang;t.label=lang==='es'?'Español':'English'
+   t.src='medios/'+ruta.split('/').pop().replace(/\.mp4$/,'-'+lang+'.vtt');video.append(t)
+  }
+  item.append(video)
+ }else if(/\.(png|jpe?g|webp|gif|svg|avif)$/i.test(ruta)){
+  const img=document.createElement('img')
+  img.src=url;img.alt=titulo;img.loading='lazy'
+  const link=enlace.cloneNode(false);link.append(img);item.append(link)
+ }
+ const h=document.createElement('h3')
+ if(descripcion)h.textContent=titulo
+ else h.append(enlace)
+ item.append(h)
+ if(descripcion){const p=document.createElement('p');p.textContent=descripcion;item.append(p)}
+ document.querySelector('#'+carpetas[carpeta]+' .grid').append(item)
+}
+const conocidos=new Set()
 for(const [tipo,titulo,archivo,descripcion,portada,subs] of publicaciones){
-const grid=document.querySelector('#'+tipo+' .grid')
-if(!grid.querySelector('article'))grid.replaceChildren()
-const item=document.createElement('article'),media=document.createElement(tipo==='videos'?'video':'img')
-media.src='medios/'+archivo
-if(tipo==='videos'){
-media.controls=true;media.playsInline=true;media.preload='none'
-if(portada)media.poster='medios/'+portada
-if(subs)for(const lang of ['es','en']){
-const t=document.createElement('track')
-t.kind='subtitles';t.srclang=lang;t.label=lang==='es'?'Español':'English';t.src=media.src.replace(/\.mp4$/,'-'+lang+'.vtt');media.append(t)
+ const ruta=tipo+'/'+archivo
+ conocidos.add(ruta);mostrar(ruta,titulo,descripcion,portada,subs)
 }
-}else media.alt=descripcion
-const h=document.createElement('h3'),p=document.createElement('p')
-h.textContent=titulo;p.textContent=descripcion;item.append(media,h,p);grid.append(item)
+for(const ruta of window.archivos||[]){
+ if(conocidos.has(ruta)||/\.vtt$/i.test(ruta))continue
+ const nombre=ruta.split('/').pop()
+ if(!nombre.startsWith('.'))mostrar(ruta,nombre.replace(/\.[^.]+$/,'').replace(/[_-]+/g,' '))
 }
-</script></html>
 
+</script></html>
