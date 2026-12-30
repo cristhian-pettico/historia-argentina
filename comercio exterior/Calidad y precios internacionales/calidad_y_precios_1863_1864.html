@@ -1,0 +1,259 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Calidad y precio de las exportaciones del Plata, 1863–1864</title>
+<meta name="description" content="Cuánto pagaba la calidad en cueros, cerda, lana y tasajo, en Buenos Aires y en los mercados de El Havre y Brasil, según La Nación Argentina (1863–1864).">
+<style>
+:root{
+  color-scheme: light;
+  --page:#f9f9f9; --surface:#ffffff; --ink:#191919; --ink2:#666666; --grid:#e7e7e7; --axis:#c2c2c2;
+  --border:rgba(11,11,11,.10); --land:#ececec; --wash:rgba(37,125,224,.08);
+  --s1:#257de0; --s2:#f47230; --s3:#00b894; --mute:#bdbdbd; --p1:#6a4ce2; --p2:#f2a600; --p3:#ee7fac; --p4:#008a17;
+}
+@media (prefers-color-scheme: dark){
+  :root:where(:not([data-theme="light"])){
+    color-scheme: dark;
+    --page:#0b0b0b; --surface:#191919; --ink:#efefef; --ink2:#9c9c9c; --grid:#303030; --axis:#474747;
+    --border:rgba(255,255,255,.10); --land:#2a2a2a; --wash:rgba(51,140,237,.12);
+    --s1:#338ced; --s2:#e76624; --s3:#00a888; --mute:#5c5c5c; --p1:#9887ef; --p2:#d28e05; --p3:#e24d8b; --p4:#0aac23;
+  }
+}
+:root[data-theme="dark"]{
+  color-scheme: dark;
+  --page:#0b0b0b; --surface:#191919; --ink:#efefef; --ink2:#9c9c9c; --grid:#303030; --axis:#474747;
+  --border:rgba(255,255,255,.10); --land:#2a2a2a; --wash:rgba(51,140,237,.12);
+  --s1:#338ced; --s2:#e76624; --s3:#00a888; --mute:#5c5c5c; --p1:#9887ef; --p2:#d28e05; --p3:#e24d8b; --p4:#0aac23;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--page);color:var(--ink);font:16px/1.6 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+.wrap{max-width:880px;margin:0 auto;padding:0 20px}
+header.hero{padding:72px 0 28px}
+.kicker{font-size:13px;letter-spacing:.08em;text-transform:uppercase;color:var(--ink2);margin:0 0 14px}
+h1{font-size:clamp(30px,5.2vw,50px);line-height:1.08;letter-spacing:-.02em;margin:0 0 18px;font-weight:700;text-wrap:balance}
+.dek{font-size:clamp(17px,2.2vw,20px);color:var(--ink2);max-width:680px;margin:0}
+.tiles{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin:36px 0 8px}
+.tile{background:var(--surface);border:1px solid var(--border);border-radius:12px;padding:16px 16px 14px}
+.tile b{display:block;font-size:30px;line-height:1.1;letter-spacing:-.02em;font-weight:700}
+.tile span{display:block;font-size:13px;color:var(--ink2);margin-top:6px;line-height:1.35}
+section{margin:44px 0}
+.card{background:var(--surface);border:1px solid var(--border);border-radius:14px;padding:26px 26px 20px}
+.num{font-size:13px;color:var(--ink2);letter-spacing:.06em;text-transform:uppercase;margin:0 0 6px}
+h2{font-size:clamp(20px,2.8vw,26px);line-height:1.2;letter-spacing:-.01em;margin:0 0 8px;text-wrap:balance}
+.sub{color:var(--ink2);font-size:15px;margin:0 0 18px;max-width:700px}
+.legend{display:flex;flex-wrap:wrap;gap:6px 18px;font-size:13px;color:var(--ink2);margin:0 0 6px}
+.legend i{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:6px;vertical-align:-1px}
+.chart{width:100%;position:relative}
+.chart svg{display:block;width:100%;height:auto;overflow:visible}
+.note{font-size:13px;color:var(--ink2);margin:12px 0 0;max-width:720px}
+svg text{font-family:inherit;fill:var(--ink2);font-size:12px}
+svg text.ink{fill:var(--ink)}
+svg text.strong{fill:var(--ink);font-weight:600}
+svg text.tab{font-variant-numeric:tabular-nums}
+.two{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:26px;align-items:start}
+.olist{margin:0;padding:0;list-style:none;font-size:14px;max-width:440px}
+  .olist li{padding:9px 0;border-bottom:1px solid var(--grid);display:flex;justify-content:space-between;gap:12px}
+.olist li span:last-child{color:var(--ink2);text-align:right;font-variant-numeric:tabular-nums}
+#tip{position:fixed;z-index:20;pointer-events:none;background:var(--surface);color:var(--ink);border:1px solid var(--border);
+  box-shadow:0 6px 24px rgba(0,0,0,.16);border-radius:10px;padding:10px 12px;font-size:13px;line-height:1.45;max-width:280px;display:none}
+#tip b{font-weight:600}
+#tip .m{color:var(--ink2)}
+.filters{display:flex;flex-wrap:wrap;gap:10px;margin:0 0 12px;align-items:center}
+.filters select{max-width:100%}
+.filters select,.filters input,.btn{font:inherit;font-size:14px;padding:8px 10px;border-radius:8px;border:1px solid var(--axis);background:var(--surface);color:var(--ink)}
+.filters input{flex:1;min-width:160px}
+.btn{cursor:pointer;font-weight:600}
+.btn:hover{background:var(--wash)}
+.count{font-size:13px;color:var(--ink2);margin-left:auto}
+.method{font-size:15px}
+.method h3{font-size:16px;margin:20px 0 6px}
+.method ul{margin:6px 0 0;padding-left:20px}
+.method li{margin:4px 0}
+.how{display:grid;gap:10px;margin:6px 0 0}
+.how .row{display:grid;grid-template-columns:minmax(0,1fr) 28px minmax(0,1.25fr);gap:12px;align-items:center;padding:12px 0;border-top:1px solid var(--grid)}
+.how q{quotes:none;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:14px;background:var(--wash);padding:8px 10px;border-radius:8px;display:block}
+.how .arr{color:var(--ink2);text-align:center;font-size:18px}
+.how .chips{display:flex;flex-wrap:wrap;gap:6px}
+.how .chips span{font-size:13px;border:1px solid var(--axis);border-radius:999px;padding:3px 10px;white-space:nowrap}
+.how .chips em{font-style:normal;color:var(--ink2);font-size:13px;flex-basis:100%}
+@media (max-width:720px){.how .row{grid-template-columns:1fr}.how .arr{display:none}}
+
+.anat{display:flex;flex-wrap:wrap;gap:10px 14px;margin:14px 0 4px;align-items:flex-start}
+.tok{display:flex;flex-direction:column;gap:8px}
+.tok b{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-weight:600;font-size:clamp(22px,4.2vw,34px);line-height:1.1;padding-bottom:8px;border-bottom:3px solid var(--s1);white-space:nowrap}
+.tok i{font-style:normal;font-size:13px;color:var(--ink2);line-height:1.35;max-width:210px}
+.ocr{margin:22px 0 0;padding:14px 16px;border-radius:10px;background:var(--wash);font-size:14px}
+.ocr code{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:14px}
+.ocr mark{background:none;color:inherit;border-bottom:3px solid var(--s2);font-weight:700}
+.caveat{font-size:13px;color:var(--ink2);margin:14px 0 0;max-width:720px;padding-left:12px;border-left:3px solid var(--axis)}
+.caveat b{color:var(--ink);font-weight:600}
+footer a{color:inherit}
+.big{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-weight:600;font-size:clamp(24px,4.6vw,38px);line-height:1.15;margin:10px 0 6px}
+.big+p{margin:0;color:var(--ink2);font-size:15px}
+.w3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px;margin-top:6px}
+.w3 .wc b{display:block;font-size:34px;line-height:1.05;letter-spacing:-.02em;font-weight:700;margin:14px 0 2px}
+.w3 .wc em{font-style:normal;display:block;font-weight:600;font-size:15px;margin-bottom:6px}
+.w3 .wc p{font-size:14px;color:var(--ink2);margin:0}
+.w3 svg{display:block;width:100%;max-width:210px;height:auto}
+@media (max-width:720px){.w3{grid-template-columns:1fr;gap:28px}}
+.anat.sm .tok b{font-size:clamp(17px,2.6vw,24px)}
+@media (max-width:720px){.tok b{white-space:normal}}
+.mlist{display:none;margin:14px 0 0;padding:0;list-style:none;font-size:14px}
+.mlist li{padding:10px 0;border-top:1px solid var(--grid)}
+.mlist b{font-weight:600}
+.mlist span{display:block;color:var(--ink2);font-size:13px}
+.mlist span span{display:inline}
+.mlist li>span{margin-top:6px}
+.mlist i{display:inline-block;width:22px;height:22px;border-radius:50%;background:var(--ink);color:var(--surface);font-style:normal;font-weight:700;font-size:12px;text-align:center;line-height:22px;margin-right:8px}
+@media (max-width:720px){.mlist{display:block}}
+footer{color:var(--ink2);font-size:13px;padding:8px 0 64px}
+@media (max-width:720px){
+  .tiles{grid-template-columns:repeat(2,1fr)}
+  .card{padding:20px 16px 16px}
+  .two{grid-template-columns:1fr}
+  header.hero{padding-top:44px}
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<header class="hero">
+  <p class="kicker">La Nación Argentina · Buenos Aires · 1863–1864</p>
+  <h1>Cuánto pagaba la calidad, de la barraca porteña a los mercados de afuera</h1>
+  <p class="dek">El diario reproducía las cotizaciones de El Havre, Amberes y Brasil junto a las de Buenos Aires. En todas, el mismo fruto tenía varios precios según su clase, su origen o su destino. Estas son las escaleras de calidad que se pueden reconstruir.</p>
+  <div class="tiles">
+    <div class="tile"><b>+40 %</b><span>valía un cuero seco de primera sobre uno ordinario en El Havre</span></div>
+    <div class="tile"><b>+86 %</b><span>valía la lana sucia superior sobre la de cuarta en Buenos Aires</span></div>
+    <div class="tile"><b>−41 %</b><span>se pagaba el tasajo del Plata frente al de Rio Grande en Río de Janeiro</span></div>
+    <div class="tile"><b>−26 %</b><span>valían en 1864 los cueros para Norteamérica frente a los destinados a España</span></div>
+  </div>
+</header>
+
+<section><div class="card">
+  <p class="num">La fuente</p>
+  <h2>Anatomía de una cotización</h2>
+  <p class="sub">El mercado de cueros secos de El Havre al 30 de diciembre de 1862, publicado en Buenos Aires el 1 de febrero de 1863. Cada clase trae su rango de precios en francos.</p>
+  <div class="anat sm">
+    <span class="tok"><b>1.ª clase fr. 120 á 125</b><i>la mejor</i></span>
+    <span class="tok"><b>regular fr. 110 á 115</b><i>segunda</i></span>
+    <span class="tok"><b>buenos medianos fr. 100 à 110</b><i>tercera</i></span>
+    <span class="tok"><b>ordinarios fr. 85 á 90</b><i>la más baja</i></span>
+  </div>
+  <p class="ocr">No todas las cotizaciones se pudieron usar. La tabla de cueros de Amberes salió con las columnas mezcladas y la de Liverpool tiene las cifras partidas (<code>66 12 gá 6 1 tara 5</code>): quedaron afuera. Los gráficos comparan el punto medio de cada rango.</p>
+</div></section>
+
+<section><div class="card">
+  <p class="num">1 · Las clases</p>
+  <h2>La mejor clase valía entre 30 y 86 % más que la peor</h2>
+  <p class="sub">Cinco escaleras de calidad. En cada una, la clase más baja vale 100 y las demás se miden contra ella; la barra muestra el rango de precios publicado.</p>
+  <div class="chart" id="c-esc"></div>
+  <p class="caveat"><b>Para tener en cuenta.</b> Cada escalera sale de un solo parte y de una sola fecha, así que no se puede saber si la prima cambiaba con el tiempo. Son rangos de cotización, no ventas: no dicen cuánto se vendió de cada clase. En la lana de septiembre de 1863 solo se lee el precio mínimo de cada clase.</p>
+</div></section>
+
+<section><div class="card">
+  <p class="num">2 · El origen</p>
+  <h2>En Brasil, el tasajo del Plata se pagaba menos que el de Rio Grande</h2>
+  <p class="sub">Precio de la arroba de tasajo en mil-réis, según su procedencia, en tres partes brasileños de enero de 1863. En Río de Janeiro, además, el tasajo del Plata era casi todo lo que había en depósito.</p>
+  <div class="legend"><span><i style="background:var(--s1)"></i>Del Río de la Plata</span><span><i style="background:var(--s2)"></i>De Rio Grande</span></div>
+  <div class="chart" id="c-tas"></div>
+  <p class="caveat"><b>Para tener en cuenta.</b> Los partes no explican la diferencia: puede ser calidad, pero también frescura o el exceso de oferta que muestra la existencia. El primer parte perdió el encabezado con el nombre de la plaza. «Río de la Plata» incluye el tasajo de Buenos Aires, de Entre Ríos y de la Banda Oriental, sin distinguirlos.</p>
+</div></section>
+
+<section><div class="card">
+  <p class="num">3 · El destino</p>
+  <h2>Los cueros para Norteamérica eran los más baratos, y la brecha se agrandó</h2>
+  <p class="sub">En Buenos Aires los cueros secos se clasificaban según el mercado al que iban. Cada clase se compara con los cueros «para España» de la misma fecha, que valen 100.</p>
+  <div class="chart" id="c-des"></div>
+  <p class="caveat"><b>Para tener en cuenta.</b> Solo hay dos listas de precios, separadas por quince meses. Se comparan las clases dentro de cada fecha y no los precios entre fechas, porque la lista de 1864 está en reales fuertes y la de 1863 no indica la moneda. La caída de los cueros «para Norteamérica» coincide con la guerra civil estadounidense, pero la lista no da razones.</p>
+</div></section>
+
+<footer>Elaboración propia a partir de páginas digitalizadas de <i>La Nación Argentina</i> (1863–1864), leídas con OCR. Las ventas de lana lote por lote en Buenos Aires están en la página sobre el mercado de frutos. <a href="#" id="dl">Descargar las cotizaciones (CSV)</a>.</footer>
+</div>
+<div id="tip" role="tooltip"></div>
+<script>
+const D = {"esc":[{"t":"Cueros secos del Plata · El Havre","s":"30 de diciembre de 1862","u":"francos","c":[["Primera clase",120,125],["Regular",110,115],["Buenos medianos",100,110],["Ordinarios",85,90]]},{"t":"Cerda · El Havre","s":"30 de diciembre de 1862","u":"francos","c":[["Primera clase",135,145],["Buena",122,130],["Ordinaria",110,115],["Mezcla regular",95,110]]},{"t":"Cueros salados del Plata · El Havre","s":"30 de diciembre de 1862","u":"francos","c":[["Novillo de saladero, 1.ª",63,64],["Vaca de saladero",55,56],["Novillo de matadero",50,52],["Vaca de matadero",48,50]]},{"t":"Lana sucia · Buenos Aires","s":"septiembre de 1863","u":"pesos papel por arroba (solo mínimo)","c":[["Primera clase",88,88],["Segunda",75,75],["Tercera",65,65],["Cuarta",50,50]]},{"t":"Lana sucia · Buenos Aires","s":"diciembre de 1864","u":"pesos papel por arroba","c":[["Superior",100,105],["Primera clase",90,100],["Segunda",78,88],["Tercera",60,70],["Cuarta",50,60]]}],"tas":[{"n":"Plaza brasileña sin nombre","f":"enero de 1863","rp":[2.4,3.6],"rg":[3.0,5.0]},{"n":"Bahía","f":"10 de enero de 1863","rp":[3.0,4.0],"rg":[3.0,5.0]},{"n":"Río de Janeiro","f":"24 de enero de 1863","rp":[1.8,3.2],"rg":[4.0,4.5]}],"stock":[149208,15000],"des":[{"n":"Novillos de matadero","sh":"Novillos matadero","pa":40,"pb":46.11,"a":102.6,"b":119.1,"h":2},{"n":"Del Paraguay","sh":"Paraguay","pa":40,"pb":40,"a":102.6,"b":103.4,"h":0},{"n":"Para España","sh":"Para España","pa":39,"pb":38.7,"a":100.0,"b":100.0,"h":0},{"n":"De Entre Ríos","sh":"Entre Ríos","pa":37,"pb":33.8,"a":94.9,"b":87.3,"h":0},{"n":"Vacas de matadero","sh":"Vacas matadero","pa":36,"pb":34.82,"a":92.3,"b":90.0,"h":0},{"n":"Para Marsella y Génova","sh":"Marsella y Génova","pa":36,"pb":35.76,"a":92.3,"b":92.4,"h":0},{"n":"De Córdoba","sh":"Córdoba","pa":36,"pb":32,"a":92.3,"b":82.7,"h":0},{"n":"De Corrientes","sh":"Corrientes","pa":35,"pb":31.05,"a":89.7,"b":80.2,"h":0},{"n":"Para Norteamérica","sh":"Norteamérica","pa":33.5,"pb":28.7,"a":85.9,"b":74.2,"h":1}],"csvh":["plaza","fecha_del_parte","producto","clase_origen_o_destino","precio_min","precio_max","unidad"],"csv":[["El Havre","30 de diciembre de 1862","Cueros secos del Plata","Primera clase",120,125,"francos"],["El Havre","30 de diciembre de 1862","Cueros secos del Plata","Regular",110,115,"francos"],["El Havre","30 de diciembre de 1862","Cueros secos del Plata","Buenos medianos",100,110,"francos"],["El Havre","30 de diciembre de 1862","Cueros secos del Plata","Ordinarios",85,90,"francos"],["El Havre","30 de diciembre de 1862","Cerda","Primera clase",135,145,"francos"],["El Havre","30 de diciembre de 1862","Cerda","Buena",122,130,"francos"],["El Havre","30 de diciembre de 1862","Cerda","Ordinaria",110,115,"francos"],["El Havre","30 de diciembre de 1862","Cerda","Mezcla regular",95,110,"francos"],["El Havre","30 de diciembre de 1862","Cueros salados del Plata","Novillo de saladero, 1.ª",63,64,"francos"],["El Havre","30 de diciembre de 1862","Cueros salados del Plata","Vaca de saladero",55,56,"francos"],["El Havre","30 de diciembre de 1862","Cueros salados del Plata","Novillo de matadero",50,52,"francos"],["El Havre","30 de diciembre de 1862","Cueros salados del Plata","Vaca de matadero",48,50,"francos"],["Buenos Aires","septiembre de 1863","Lana sucia","Primera clase",88,88,"pesos papel por arroba (solo mínimo)"],["Buenos Aires","septiembre de 1863","Lana sucia","Segunda",75,75,"pesos papel por arroba (solo mínimo)"],["Buenos Aires","septiembre de 1863","Lana sucia","Tercera",65,65,"pesos papel por arroba (solo mínimo)"],["Buenos Aires","septiembre de 1863","Lana sucia","Cuarta",50,50,"pesos papel por arroba (solo mínimo)"],["Buenos Aires","diciembre de 1864","Lana sucia","Superior",100,105,"pesos papel por arroba"],["Buenos Aires","diciembre de 1864","Lana sucia","Primera clase",90,100,"pesos papel por arroba"],["Buenos Aires","diciembre de 1864","Lana sucia","Segunda",78,88,"pesos papel por arroba"],["Buenos Aires","diciembre de 1864","Lana sucia","Tercera",60,70,"pesos papel por arroba"],["Buenos Aires","diciembre de 1864","Lana sucia","Cuarta",50,60,"pesos papel por arroba"],["Plaza brasileña sin nombre","enero de 1863","Tasajo","Río de la Plata",2.4,3.6,"mil-réis por arroba"],["Plaza brasileña sin nombre","enero de 1863","Tasajo","Rio Grande",3.0,5.0,"mil-réis por arroba"],["Bahía","10 de enero de 1863","Tasajo","Río de la Plata",3.0,4.0,"mil-réis por arroba"],["Bahía","10 de enero de 1863","Tasajo","Rio Grande",3.0,5.0,"mil-réis por arroba"],["Río de Janeiro","24 de enero de 1863","Tasajo","Río de la Plata",1.8,3.2,"mil-réis por arroba"],["Río de Janeiro","24 de enero de 1863","Tasajo","Rio Grande",4.0,4.5,"mil-réis por arroba"],["Buenos Aires","septiembre de 1863","Cueros vacunos secos","Novillos de matadero",40,40,"reales (moneda no indicada)"],["Buenos Aires","diciembre de 1864","Cueros vacunos secos","Novillos de matadero",46.11,46.11,"reales fuertes"],["Buenos Aires","septiembre de 1863","Cueros vacunos secos","Del Paraguay",40,40,"reales (moneda no indicada)"],["Buenos Aires","diciembre de 1864","Cueros vacunos secos","Del Paraguay",40,40,"reales fuertes"],["Buenos Aires","septiembre de 1863","Cueros vacunos secos","Para España",39,39,"reales (moneda no indicada)"],["Buenos Aires","diciembre de 1864","Cueros vacunos secos","Para España",38.7,38.7,"reales fuertes"],["Buenos Aires","septiembre de 1863","Cueros vacunos secos","De Entre Ríos",37,37,"reales (moneda no indicada)"],["Buenos Aires","diciembre de 1864","Cueros vacunos secos","De Entre Ríos",33.8,33.8,"reales fuertes"],["Buenos Aires","septiembre de 1863","Cueros vacunos secos","Vacas de matadero",36,36,"reales (moneda no indicada)"],["Buenos Aires","diciembre de 1864","Cueros vacunos secos","Vacas de matadero",34.82,34.82,"reales fuertes"],["Buenos Aires","septiembre de 1863","Cueros vacunos secos","Para Marsella y Génova",36,36,"reales (moneda no indicada)"],["Buenos Aires","diciembre de 1864","Cueros vacunos secos","Para Marsella y Génova",35.76,35.76,"reales fuertes"],["Buenos Aires","septiembre de 1863","Cueros vacunos secos","De Córdoba",36,36,"reales (moneda no indicada)"],["Buenos Aires","diciembre de 1864","Cueros vacunos secos","De Córdoba",32,32,"reales fuertes"],["Buenos Aires","septiembre de 1863","Cueros vacunos secos","De Corrientes",35,35,"reales (moneda no indicada)"],["Buenos Aires","diciembre de 1864","Cueros vacunos secos","De Corrientes",31.05,31.05,"reales fuertes"],["Buenos Aires","septiembre de 1863","Cueros vacunos secos","Para Norteamérica",33.5,33.5,"reales (moneda no indicada)"],["Buenos Aires","diciembre de 1864","Cueros vacunos secos","Para Norteamérica",28.7,28.7,"reales fuertes"]]};
+const NS='http://www.w3.org/2000/svg';
+const $=s=>document.querySelector(s);
+function S(tag,at,parent,txt){const e=document.createElementNS(NS,tag);for(const k in at)e.setAttribute(k,at[k]);if(txt!=null)e.textContent=txt;if(parent)parent.appendChild(e);return e;}
+function svgIn(id,W,H){const c=$(id);c.innerHTML='';return S('svg',{viewBox:`0 0 ${W} ${H}`,width:W,height:H,role:'img'},c);}
+const nf=(x,d=0)=>x==null?'—':x.toLocaleString('es-AR',{minimumFractionDigits:0,maximumFractionDigits:d});
+const MES=['ene','feb','mar','abr','may','jun','jul','ago','sep','oct','nov','dic'];
+const fdate=s=>{const [y,m,d]=s.split('-');return `${+d} ${MES[+m-1]} ${y}`;};
+const tip=$('#tip');
+function showTip(ev,html){tip.innerHTML=html;tip.style.display='block';const r=tip.getBoundingClientRect();let x=ev.clientX+14,y=ev.clientY+14;if(x+r.width>innerWidth-8)x=ev.clientX-r.width-14;if(x<8)x=8;if(y+r.height>innerHeight-8)y=ev.clientY-r.height-14;tip.style.left=x+'px';tip.style.top=y+'px';}
+function hideTip(){tip.style.display='none';}
+function hover(node,html){node.addEventListener('mousemove',e=>showTip(e,typeof html==='function'?html():html));node.addEventListener('mouseleave',hideTip);
+  node.addEventListener('touchstart',e=>{const t=e.touches[0];showTip({clientX:t.clientX,clientY:t.clientY},typeof html==='function'?html():html);},{passive:true});}
+const price=r=>r.precio_min==null?'reservado o ilegible':(r.precio_min===r.precio_max?nf(r.precio_min,3):nf(r.precio_min,3)+' a '+nf(r.precio_max,3));
+const MON={papel:'$ papel',metalico:'rls. plata'};
+const mid=r=>(r.precio_min+r.precio_max)/2;
+const cw=id=>Math.max(300,Math.floor($(id).clientWidth));
+
+
+
+
+
+
+
+const mid2=c=>(c[1]+c[2])/2;
+/* ---------- 1. Escaleras ---------- */
+function chartEsc(){
+  const L=D.esc,W=cw('#c-esc'),small=W<640,ml=small?4:190,mr=64,rh=small?40:26,gh=small?40:34,mt=4;
+  let H=mt;L.forEach(l=>{H+=gh+l.c.length*rh+12;});H+=24;const svg=svgIn('#c-esc',W,H),x=v=>ml+(v-90)/(200-90)*(W-ml-mr);let y0=mt;
+  L.forEach(l=>{const base=mid2(l.c[l.c.length-1]);
+    S('text',{x:0,y:y0+20,class:'strong',style:'font-size:14px'},svg,l.t);S('text',{x:W,y:y0+20,'text-anchor':'end'},svg,l.s);
+    const top=y0+gh;[100,125,150,175,200].forEach(v=>S('line',{x1:x(v),x2:x(v),y1:top-4,y2:top+l.c.length*rh,stroke:v===100?'var(--axis)':'var(--grid)'},svg));
+    l.c.forEach((c,i)=>{const yy=top+i*rh,by=small?yy+20:yy+(rh-14)/2,a=c[1]/base*100,b=c[2]/base*100,m=mid2(c)/base*100,w=Math.max(x(b)-x(a),8),x0=x((a+b)/2)-w/2;
+      S('text',small?{x:ml,y:yy+14,class:'ink'}:{x:ml-12,y:yy+rh/2+4,'text-anchor':'end',class:'ink'},svg,c[0]);
+      S('rect',{x:x0,y:by,width:w,height:14,rx:5,fill:'var(--s1)','fill-opacity':i===0?1:.55},svg);
+      S('text',{x:x0+w+8,y:by+11,class:i===0?'strong tab':'tab'},svg,i===l.c.length-1?'100':'+'+nf(m-100,0)+' %');
+      hover(S('rect',{x:0,y:yy,width:W,height:rh,fill:'transparent'},svg),`<b>${l.t}</b><br>${c[0]}: ${c[1]===c[2]?nf(c[1],2):nf(c[1],2)+' a '+nf(c[2],2)} ${l.u}<br><span class="m">${nf(m,0)} si la clase más baja vale 100</span>`);});
+    y0=top+l.c.length*rh+12;});
+  [100,125,150,175,200].forEach(v=>S('text',{x:x(v),y:H-6,'text-anchor':'middle',class:'tab'},svg,v));
+}
+
+/* ---------- 2. Tasajo en Brasil ---------- */
+function chartTas(){
+  const P=D.tas,W=cw('#c-tas'),small=W<640,ml=small?4:230,mr=70,rh=small?62:50,mt=6,H=mt+P.length*rh+30+70,svg=svgIn('#c-tas',W,H),x=v=>ml+v/5.5*(W-ml-mr);
+  [0,1,2,3,4,5].forEach(v=>{S('line',{x1:x(v),x2:x(v),y1:mt,y2:mt+P.length*rh,stroke:v?'var(--grid)':'var(--axis)'},svg);S('text',{x:x(v),y:mt+P.length*rh+16,'text-anchor':'middle',class:'tab'},svg,v+(v===5?' mil-réis':''));});
+  P.forEach((p,i)=>{const top=mt+i*rh,yb=small?top+24:top+8,d=((p.rp[0]+p.rp[1])/(p.rg[0]+p.rg[1])-1)*100;
+    S('text',small?{x:ml,y:top+15,class:'ink'}:{x:ml-12,y:top+rh/2-2,'text-anchor':'end',class:'ink'},svg,p.n);if(!small)S('text',{x:ml-12,y:top+rh/2+13,'text-anchor':'end'},svg,p.f);
+    [[p.rp,'var(--s1)',0],[p.rg,'var(--s2)',16]].forEach(([r,c,o])=>S('rect',{x:x(r[0]),y:yb+o,width:x(r[1])-x(r[0]),height:12,rx:5,fill:c},svg));
+    S('text',{x:x(Math.max(p.rp[1],p.rg[1]))+8,y:yb+19,class:'strong tab'},svg,'−'+nf(-d,0)+' %');
+    hover(S('rect',{x:0,y:top,width:W,height:rh,fill:'transparent'},svg),`<b>${p.n}</b> · ${p.f}<br>Del Río de la Plata: ${nf(p.rp[0],1)} a ${nf(p.rp[1],1)} mil-réis<br>De Rio Grande: ${nf(p.rg[0],1)} a ${nf(p.rg[1],1)} mil-réis<br><span class="m">Punto medio del Plata: ${nf(-d,0)} % menos</span>`);});
+  const ys=mt+P.length*rh+44,x0=small?0:ml,full=W-x0-10,a=D.stock[0],b=D.stock[1],wa=a/(a+b)*full-2;
+  S('text',{x:x0,y:ys-6,class:'ink'},svg,'Existencia de tasajo en Río de Janeiro, 23 de enero de 1863');
+  S('rect',{x:x0,y:ys,width:wa,height:22,rx:3,fill:'var(--s1)'},svg);S('rect',{x:x0+wa+2,y:ys,width:full-wa-2,height:22,rx:3,fill:'var(--s2)'},svg);
+  S('text',{x:x0+8,y:ys+15,style:'fill:#fff;font-weight:600',class:'tab'},svg,(small?'':'Del Plata: ')+nf(a)+' @ · '+nf(a/(a+b)*100,0)+' %');
+  S('text',{x:x0+full,y:ys+38,'text-anchor':'end',class:'tab'},svg,'Rio Grande: '+nf(b)+' @');
+}
+
+/* ---------- 3. Destinos ---------- */
+function chartDes(){
+  const C=D.des,W=cw('#c-des'),small=W<640,ml=small?60:120,mr=small?150:250,mt=30,H=small?420:460,svg=svgIn('#c-des',W,H),x0=ml,x1=W-mr,y=v=>mt+(125-v)/(125-70)*(H-mt-20);
+  S('text',{x:x0,y:14,'text-anchor':'middle',class:'strong'},svg,small?'sep 1863':'Septiembre de 1863');S('text',{x:x1,y:14,'text-anchor':'middle',class:'strong'},svg,small?'dic 1864':'Diciembre de 1864');
+  [80,100,120].forEach(v=>{S('line',{x1:x0,x2:x1,y1:y(v),y2:y(v),stroke:v===100?'var(--axis)':'var(--grid)'},svg);S('text',{x:x0-34,y:y(v)+4,'text-anchor':'end',class:'tab'},svg,v);});
+  S('line',{x1:x0,x2:x0,y1:mt,y2:H-20,stroke:'var(--axis)'},svg);S('line',{x1:x1,x2:x1,y1:mt,y2:H-20,stroke:'var(--axis)'},svg);
+  const labs=C.map(c=>({c,y:y(c.b)})).sort((a,b)=>a.y-b.y);for(let i=1;i<labs.length;i++)if(labs[i].y-labs[i-1].y<16)labs[i].y=labs[i-1].y+16;
+  C.forEach(c=>{const col=c.h===1?'var(--s2)':c.h===2?'var(--s1)':'var(--mute)',w=c.h?3:1.5;
+    S('line',{x1:x0,y1:y(c.a),x2:x1,y2:y(c.b),stroke:col,'stroke-width':w,'stroke-linecap':'round'},svg);
+    [[x0,c.a],[x1,c.b]].forEach(([xx,v])=>S('circle',{cx:xx,cy:y(v),r:c.h?5:3.5,fill:col,stroke:'var(--surface)','stroke-width':1.5},svg));
+    if(c.h)S('text',{x:x0-8,y:y(c.a)+4,'text-anchor':'end',class:'strong tab'},svg,nf(c.a,0));
+    hover(S('line',{x1:x0,y1:y(c.a),x2:x1,y2:y(c.b),stroke:'transparent','stroke-width':14},svg),`<b>${c.n}</b><br>Septiembre de 1863: ${nf(c.pa,2)} · ${nf(c.a,0)} frente a España<br>Diciembre de 1864: ${nf(c.pb,2)} · ${nf(c.b,0)} frente a España`);});
+  labs.forEach(l=>{const c=l.c,t=S('text',{x:x1+12,y:l.y+4,class:'ink',style:small?'font-size:11px':''},svg);S('tspan',{style:'font-weight:700'},t,nf(c.b,0)+'  ');S('tspan',{style:c.h?'font-weight:600':'fill:var(--ink2)'},t,small?c.sh:c.n);
+    if(Math.abs(l.y-y(c.b))>3)S('line',{x1:x1+5,x2:x1+10,y1:y(c.b),y2:l.y,stroke:'var(--axis)'},svg);});
+}
+
+$('#dl').addEventListener('click',e=>{e.preventDefault();
+  const q=v=>v==null?'':/[",\n;]/.test(String(v))?'"'+String(v).replace(/"/g,'""')+'"':v;
+  const csv='﻿'+D.csvh.join(',')+'\n'+D.csv.map(r=>r.map(q).join(',')).join('\n');
+  const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([csv],{type:'text/csv;charset=utf-8'}));a.download='cotizaciones_por_calidad_1863_1864.csv';a.click();});
+function renderAll(){chartEsc();chartTas();chartDes();}
+renderAll();
+let rt;addEventListener('resize',()=>{clearTimeout(rt);rt=setTimeout(renderAll,150);});
+</script>
+</body>
+</html>
