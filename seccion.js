@@ -36,6 +36,7 @@ for(const [tipo,titulo,archivo,descripcion,portada,subs] of publicaciones){
  conocidos.add(ruta);mostrar(ruta,titulo,descripcion,portada,subs)
 }
 for(const ruta of window.archivos||[]){
+ if(/^infraestructura\/archivo186[789]\//.test(ruta))continue
  if(conocidos.has(ruta)||/\.vtt$/i.test(ruta))continue
  const nombre=ruta.split('/').pop()
  if(!nombre.startsWith('.'))mostrar(ruta,nombre.replace(/\.[^.]+$/,'').replace(/[_-]+/g,' '))
