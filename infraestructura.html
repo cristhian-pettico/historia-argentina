@@ -52,7 +52,7 @@ for(const f of document.querySelectorAll('iframe')){
  }
  if(f.classList.contains('rail')){
  const first=doc.getElementById('exp69'),last=doc.getElementById('exp67')
- if(first&&last){const range=doc.createRange();range.setStartBefore(first);range.setEndAfter(last);range.deleteContents()}
+ if(first&&last){const range=doc.createRange();range.setStartBefore(first);range.setEndAfter(last);const hidden=doc.createElement('span');hidden.hidden=true;hidden.style.display='none';range.surroundContents(hidden)}
  }
  }
  f.addEventListener("load",setup);setup()
