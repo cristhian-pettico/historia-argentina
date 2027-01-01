@@ -6,6 +6,7 @@
 <body><header><a href="index.html">Historia Argentina</a><button aria-expanded="false" aria-controls="indice">☰ Índice</button><a href="https://cristhian-pettico.github.io/es/">Cristhian Pettico ↗</a></header>
 <div class="layout"><aside id="indice"><span class="label">ÍNDICE</span><nav><a href="index.html#inicio" class="">El proyecto</a>
 <a href="index.html#metodologia" class="sub">Metodología</a>
+<a href="mecanismos.html#mecanismos" class="">Noticias y exportaciones</a>
 <a href="comercio-exterior.html#comercio-exterior" class="">Comercio exterior</a>
 <a href="comercio-exterior.html#comercio-exterior-calidad-y-precios-internacionales" class="sub">Calidad y precios internacionales</a>
 <a href="comercio-exterior.html#comercio-exterior-despachos-de-aduana" class="sub">Despachos de aduana</a>
@@ -15,15 +16,13 @@
 <a href="#comercio-interior-frutos" class="sub">Frutos</a>
 <a href="#comercio-interior-yerba-mate" class="sub">Yerba mate</a>
 <a href="infraestructura.html#infraestructura" class="">Infraestructura</a>
-<a href="infraestructura.html#infraestructura-archivo1867" class="sub">Archivo 1867</a>
-<a href="infraestructura.html#infraestructura-archivo1868" class="sub">Archivo 1868</a>
-<a href="infraestructura.html#infraestructura-archivo1869" class="sub">Archivo 1869</a>
 <a href="ied.html#ied" class="">IED</a>
 <a href="mujeres-en-la-economia.html#mujeres-en-la-economia" class="">Mujeres en la economía</a>
 <a href="personas.html#personas" class="">Personas</a>
 <a href="personas.html#personas-mitre" class="sub">Mitre</a>
 <a href="investigacion.html#investigacion" class="">Investigación</a>
-<a href="mecanismos.html#mecanismos" class="">Mecanismos</a>
+<a href="investigacion.html#informacion-y-mercados" class="sub">Información y mercados</a>
+
 </nav></aside>
 <main> <section id="comercio-interior"><h2>Comercio interior</h2><div class="group" id="comercio-interior-frutos"><h3>Frutos</h3><iframe class="report" title="Frutos" loading="lazy" src="comercio%20interior/Frutos/ventas_frutos_1863_1864.html"></iframe></div><div class="group" id="comercio-interior-yerba-mate"><h3>Yerba mate</h3><figure><video playsinline controls preload="none" aria-label="Mitre y la yerba mate" poster="medios/press-poster-yerba.jpg" src="comercio interior/Yerba mate/yerba-mate.mp4"><track kind="subtitles" label="Español" srclang="es" src="medios/yerba-mate-es.vtt"><track kind="subtitles" label="English" srclang="en" src="medios/yerba-mate-en.vtt"></video><figcaption><b>Mitre y la yerba mate</b>¿Cómo buscó clientes e inversores una empresa yerbatera de Corrientes? La respuesta aparece en cartas de almaceneros, una lista de accionistas y un decreto. · 3 min 51 s</figcaption></figure></div></section><footer><a href="#comercio-interior">Volver arriba ↑</a></footer></main></div>
 <script>
@@ -51,10 +50,7 @@ for(const f of document.querySelectorAll('iframe')){
  if(h>100&&Math.abs(h-f.offsetHeight)>1){f.style.height=h+'px';if(anchor)anchor.scrollIntoView();mark()}}
  new ResizeObserver(resize).observe(doc.body);resize()
  }
- if(f.classList.contains('rail'))doc.addEventListener('click',e=>{
- const a=e.target.closest('a'),year=a?.href.match(/archivo(186[789])/)
- if(year){e.preventDefault();const group=document.getElementById('infraestructura-archivo'+year[1]);group.querySelector('iframe').src=a.href;location.hash=group.id}
- })
+
  }
  f.addEventListener("load",setup);setup()
 }

@@ -6,6 +6,7 @@
 <body><header><a href="index.html">Historia Argentina</a><button aria-expanded="false" aria-controls="indice">☰ Índice</button><a href="https://cristhian-pettico.github.io/es/">Cristhian Pettico ↗</a></header>
 <div class="layout"><aside id="indice"><span class="label">ÍNDICE</span><nav><a href="index.html#inicio" class="">El proyecto</a>
 <a href="index.html#metodologia" class="sub">Metodología</a>
+<a href="mecanismos.html#mecanismos" class="">Noticias y exportaciones</a>
 <a href="comercio-exterior.html#comercio-exterior" class="">Comercio exterior</a>
 <a href="comercio-exterior.html#comercio-exterior-calidad-y-precios-internacionales" class="sub">Calidad y precios internacionales</a>
 <a href="comercio-exterior.html#comercio-exterior-despachos-de-aduana" class="sub">Despachos de aduana</a>
@@ -15,17 +16,15 @@
 <a href="comercio-interior.html#comercio-interior-frutos" class="sub">Frutos</a>
 <a href="comercio-interior.html#comercio-interior-yerba-mate" class="sub">Yerba mate</a>
 <a href="#infraestructura" class="">Infraestructura</a>
-<a href="#infraestructura-archivo1867" class="sub">Archivo 1867</a>
-<a href="#infraestructura-archivo1868" class="sub">Archivo 1868</a>
-<a href="#infraestructura-archivo1869" class="sub">Archivo 1869</a>
 <a href="ied.html#ied" class="">IED</a>
 <a href="mujeres-en-la-economia.html#mujeres-en-la-economia" class="">Mujeres en la economía</a>
 <a href="personas.html#personas" class="">Personas</a>
 <a href="personas.html#personas-mitre" class="sub">Mitre</a>
 <a href="investigacion.html#investigacion" class="">Investigación</a>
-<a href="mecanismos.html#mecanismos" class="">Mecanismos</a>
+<a href="investigacion.html#informacion-y-mercados" class="sub">Información y mercados</a>
+
 </nav></aside>
-<main> <section id="infraestructura"><h2>Infraestructura</h2><iframe class="rail" title="Infraestructura" loading="lazy" src="infraestructura/ferrocarriles.html"></iframe><div class="group" id="infraestructura-archivo1867"><h3>Archivo 1867</h3><iframe class="annual" loading="lazy" title="Archivo 1867" src="infraestructura/archivo1867/ferrocarriles_1867.html"></iframe></div><div class="group" id="infraestructura-archivo1868"><h3>Archivo 1868</h3><iframe class="annual" loading="lazy" title="Archivo 1868" src="infraestructura/archivo1868/ferrocarriles_1868.html"></iframe></div><div class="group" id="infraestructura-archivo1869"><h3>Archivo 1869</h3><iframe class="annual" loading="lazy" title="Archivo 1869" src="infraestructura/archivo1869/ferrocarriles_1869.html"></iframe></div></section><footer><a href="#infraestructura">Volver arriba ↑</a></footer></main></div>
+<main> <section id="infraestructura"><h2>Infraestructura</h2><iframe class="rail" title="Infraestructura" loading="lazy" src="infraestructura/ferrocarriles.html"></iframe></section><footer><a href="#infraestructura">Volver arriba ↑</a></footer></main></div>
 <script>
 const aside=document.querySelector('aside'),btn=document.querySelector('button'),links=[...document.querySelectorAll('nav a[href^="#"]')]
 function toggle(open){aside.classList.toggle('open',open);btn.setAttribute('aria-expanded',open)}
@@ -51,10 +50,10 @@ for(const f of document.querySelectorAll('iframe')){
  if(h>100&&Math.abs(h-f.offsetHeight)>1){f.style.height=h+'px';if(anchor)anchor.scrollIntoView();mark()}}
  new ResizeObserver(resize).observe(doc.body);resize()
  }
- if(f.classList.contains('rail'))doc.addEventListener('click',e=>{
- const a=e.target.closest('a'),year=a?.href.match(/archivo(186[789])/)
- if(year){e.preventDefault();const group=document.getElementById('infraestructura-archivo'+year[1]);group.querySelector('iframe').src=a.href;location.hash=group.id}
- })
+ if(f.classList.contains('rail')){
+ const first=doc.getElementById('exp69'),last=doc.getElementById('exp67')
+ if(first&&last){const range=doc.createRange();range.setStartBefore(first);range.setEndAfter(last);range.deleteContents()}
+ }
  }
  f.addEventListener("load",setup);setup()
 }
